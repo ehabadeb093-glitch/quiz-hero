@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبر ذكاءك 🧠🧠</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #071b16 0%, #0d2b24 50%, #102a43 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px;
+    }
+
+    /* Top bar */
+    .top-bar {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .download-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde047;
+      border: 1.5px solid #fde047;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background: #fde047;
+      color: #071b16;
+      transform: translateY(-2px);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fde047, #34d399, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .categories-badge {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .section-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #f1f5f9;
+    }
+
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .level-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      padding: 14px 10px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .level-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .level-btn.active {
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.2);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+
+    .start-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #facc15, #eab308);
+      color: #0f172a;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 18px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(250, 204, 21, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(250, 204, 21, 0.5);
+    }
+
+    /* Quiz screen */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #34d399, #facc15);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .q-category {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.15);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      color: #ffffff;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #fde047;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #10b981;
+      color: #d1fae5;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+      color: #fee2e2;
+    }
+
+    .next-btn {
+      width: 100%;
+      background: #34d399;
+      color: #071b16;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .next-btn:hover {
+      background: #10b981;
+    }
+
+    /* Result screen */
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, #facc15, #34d399);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-size: 2rem;
+      font-weight: 900;
+      box-shadow: 0 10px 30px rgba(52, 211, 153, 0.35);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .title { font-size: 1.85rem; }
+      .levels { grid-template-columns: 1fr; }
+      .question-text { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button class="download-btn" onclick="downloadApp()">
+      ⬇️ تحميل التطبيق
+    </button>
+  </div>
+
+  <!-- Start Screen -->
+  <div class="card" id="start-screen">
+    <h1 class="title">اختبر ذكاءك 🧠🧠</h1>
+    <p class="subtitle">تحدي شيّق يجمع بين أسئلة الذكاء، كرة القدم، ومعلومات حول العالم</p>
+
+    <div class="categories-badge">
+      <span class="badge">🧠 ذكاء</span>
+      <span class="badge">⚽ كرة قدم</span>
+      <span class="badge">🌍 حول العالم</span>
+    </div>
+
+    <div class="section-label">اختر مستوى التحدي:</div>
+    <div class="levels">
+      <button class="level-btn active" data-level="easy" onclick="selectLevel('easy', this)">سهل</button>
+      <button class="level-btn" data-level="medium" onclick="selectLevel('medium', this)">متوسط</button>
+      <button class="level-btn" data-level="hard" onclick="selectLevel('hard', this)">صعب</button>
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">ابدا يا بطل 🏆 🦸‍♀️</button>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div class="card hidden" id="quiz-screen">
+    <div class="quiz-header">
+      <span id="question-counter">سؤال 1 من 9</span>
+      <span id="score-counter">النقاط: 0</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <span class="q-category" id="q-category">ذكاء</span>
+    <div class="question-text" id="question-text"></div>
+    <div class="options" id="options-container"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+  </div>
+
+  <!-- Result Screen -->
+  <div class="card hidden" id="result-screen">
+    <h2 class="title">نتيجتك النهائية 🎉</h2>
+    <div class="score-circle" id="final-score">0/9</div>
+    <p class="subtitle" id="result-message"></p>
+    <button class="start-btn" onclick="restartQuiz()">العب مرة أخرى 🔄</button>
+  </div>
+
+  <script>
+    const questionsBank = {
+      easy: [
+        { category: "🧠 ذكاء", q: "ما هو الشيء الذي كلما أخذت منه كبر؟", options: ["الحفرة", "البالون", "البحر", "النار"], answer: 0 },
+        { category: "🧠 ذكاء", q: "ما هو الشهر الذي يحتوي على 28 يوماً؟", options: ["فبراير فقط", "كل الشهور", "يونيو", "أبريل"], answer: 1 },
+        { category: "🧠 ذكاء", q: "كم عدد أصابع اليدين معاً؟", options: ["8", "10", "12", "14"], answer: 1 },
+        { category: "⚽ كرة قدم", q: "كم عدد لاعبي كل فريق داخل الملعب في مباراة كرة القدم؟", options: ["9", "10", "11", "12"], answer: 2 },
+        { category: "⚽ كرة قدم", q: "كم دقيقة مدة شوطي مباراة كرة القدم الأساسيين؟", options: ["60 دقيقة", "80 دقيقة", "90 دقيقة", "120 دقيقة"], answer: 2 },
+        { category: "⚽ كرة قدم", q: "أي منتخب فاز بكأس العالم 2022؟", options: ["فرنسا", "البرازيل", "الأرجنتين", "ألمانيا"], answer: 2 },
+        { category: "🌍 حول العالم", q: "ما هي عاصمة مصر؟", options: ["الإسكندرية", "القاهرة", "الجيزة", "الأقصر"], answer: 1 },
+        { category: "🌍 حول العالم", q: "في أي قارة تقع دولة اليابان؟", options: ["أوروبا", "إفريقيا", "آسيا", "أمريكا الشمالية"], answer: 2 },
+        { category: "🌍 حول العالم", q: "ما هو أكبر محيط في العالم؟", options: ["المحيط الأطلسي", "المحيط الهندي", "المحيط الهادئ", "المحيط المتجمد الشمالي"], answer: 2 }
+      ],
+      medium: [
+        { category: "🧠 ذكاء", q: "إذا كان لديك 3 تفاحات وأخذت منها 2، كم تفاحة معك الآن؟", options: ["1", "2", "3", "0"], answer: 1 },
+        { category: "🧠 ذكاء", q: "ما هو الشيء الذي يكتب ولا يقرأ؟", options: ["الكتاب", "القلم", "السبورة", "العين"], answer: 1 },
+        { category: "🧠 ذكاء", q: "أكمل المتتالية: 2، 4، 8، 16، ...", options: ["24", "30", "32", "36"], answer: 2 },
+        { category: "⚽ كرة قدم", q: "أي نادٍ إنجليزي فاز بلقب الدوري الممتاز موسم 2015–2016 بمفاجأة تاريخية؟", options: ["أرسنال", "ليستر سيتي", "توتنهام", "إيفرتون"], answer: 1 },
+        { category: "⚽ كرة قدم", q: "في أي عام تم اعتماد البطاقتين الصفراء والحمراء لأول مرة في كأس العالم؟", options: ["1966", "1970", "1974", "1978"], answer: 1 },
+        { category: "⚽ كرة قدم", q: "ما هو اسم الملعب الذي استضاف نهائي كأس العالم 1950 في البرازيل؟", options: ["مينيراو", "ماراكانا", "أزتيكا", "ويمبلي"], answer: 1 },
+        { category: "🌍 حول العالم", q: "ما هي عاصمة أستراليا؟", options: ["سيدني", "ملبورن", "كانبرا", "بيرث"], answer: 2 },
+        { category: "🌍 حول العالم", q: "ما هي أكبر دولة في العالم من حيث المساحة؟", options: ["كندا", "الصين", "روسيا", "الولايات المتحدة"], answer: 2 },
+        { category: "🌍 حول العالم", q: "كم عدد دول قارة أمريكا الجنوبية تقريباً؟", options: ["8", "12", "18", "22"], answer: 1 }
+      ],
+      hard: [
+        { category: "🧠 ذكاء", q: "ما هو الرقم الذي إذا ضربته في نفسه ثم أضفت إليه 5 أصبح الناتج 30؟", options: ["4", "5", "6", "7"], answer: 1 },
+        { category: "🧠 ذكاء", q: "يسير رجل شمالاً ثم ينعطف يميناً ثم يميناً مرة أخرى، إلى أي اتجاه يتجه الآن؟", options: ["الشمال", "الجنوب", "الشرق", "الغرب"], answer: 1 },
+        { category: "🧠 ذكاء", q: "ما هو الشيء الذي له أسنان ولكنه لا يعض؟", options: ["المنشار", "المشط", "الكماشة", "السكين"], answer: 1 },
+        { category: "⚽ كرة قدم", q: "من هو أكثر لاعب تسجيلاً للأهداف في مباراة واحدة في تاريخ كأس العالم؟", options: ["جاست فونتين", "أوليغ سالينكو", "غيرد مولر", "ساندور كوتشيش"], answer: 1 },
+        { category: "⚽ كرة قدم", q: "في أي بطولة قارية استُخدمت تقنية VAR لأول مرة في مباراة رسمية للمنتخبات؟", options: ["يورو 2016", "كأس القارات 2017", "كأس العالم 2018", "كوبا أمريكا 2019"], answer: 1 },
+        { category: "⚽ كرة قدم", q: "ما هو الحد الأدنى للاعبي الفريق الواحد داخل الملعب لاستمرار المباراة؟", options: ["6 لاعبين", "7 لاعبين", "8 لاعبين", "9 لاعبين"], answer: 1 },
+        { category: "🌍 حول العالم", q: "ما هي أصغر دولة في العالم من حيث المساحة؟", options: ["موناكو", "الفاتيكان", "سان مارينو", "ناورو"], answer: 1 },
+        { category: "🌍 حول العالم", q: "ما هو النهر الأطول في قارة أوروبا؟", options: ["الدانوب", "الراين", "الفولغا", "التايمز"], answer: 2 },
+        { category: "🌍 حول العالم", q: "ما هي عاصمة كازاخستان؟", options: ["ألماتي", "أستانا", "طشقند", "باكو"], answer: 1 }
+      ]
+    };
+
+    let selectedLevel = 'easy';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+
+    function selectLevel(level, btn) {
+      selectedLevel = level;
+      document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function startQuiz() {
+      currentQuestions = [...questionsBank[selectedLevel]].sort(() => Math.random() - 0.5);
+      currentIndex = 0;
+      score = 0;
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = currentQuestions[currentIndex];
+      document.getElementById('question-counter').textContent = `سؤال ${currentIndex + 1} من ${currentQuestions.length}`;
+      document.getElementById('score-counter').textContent = `النقاط: ${score}`;
+      document.getElementById('progress-fill').style.width = `${((currentIndex) / currentQuestions.length) * 100}%`;
+      document.getElementById('q-category').textContent = q.category;
+      document.getElementById('question-text').textContent = q.q;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      document.getElementById('next-btn').style.display = 'none';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(idx, btn);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(idx, btn) {
+      const q = currentQuestions[currentIndex];
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (idx === q.answer) {
+        btn.classList.add('correct');
+        score++;
+        document.getElementById('score-counter').textContent = `النقاط: ${score}`;
+      } else {
+        btn.classList.add('wrong');
+        allBtns[q.answer].classList.add('correct');
+      }
+
+      document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      document.getElementById('final-score').textContent = `${score}/${currentQuestions.length}`;
+      const ratio = score / currentQuestions.length;
+      let msg = '';
+      if (ratio >= 0.85) msg = 'عبقري حقيقي! أداء أسطوري يا بطل 🏆🔥';
+      else if (ratio >= 0.5) msg = 'أداء رائع جداً! كمل وحاول تجيب الدرجة النهائية 💪';
+      else msg = 'محاولة حلوة! جرب تاني وهتتحسن أكيد 🚀';
+      document.getElementById('result-message').textContent = msg;
+    }
+
+    function restartQuiz() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+    }
+
+    function downloadApp() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
